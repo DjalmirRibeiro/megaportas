@@ -5,13 +5,13 @@ import path from 'node:path';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const port = Number(process.env.PORT || 4173);
-const contentTypes = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
+const contentTypes = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json; charset=utf-8' };
 const server = http.createServer(async (request, response) => {
   try {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
     const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
     const filename = path.resolve(root, relative);
-    if (!filename.startsWith(root) || relative.split(/[\\/]/).some(part => part.startsWith('.')) || !['index.html', 'app.js', 'styles.css'].includes(relative) && !relative.startsWith('assets/')) {
+    if (!filename.startsWith(root) || relative.split(/[\\/]/).some(part => part.startsWith('.')) || !['index.html', 'app.js', 'styles.css', 'site.webmanifest', 'favicon.ico'].includes(relative) && !relative.startsWith('assets/')) {
       response.writeHead(404).end('Não encontrado');
       return;
     }
