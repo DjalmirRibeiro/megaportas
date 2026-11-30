@@ -1,0 +1,39 @@
+# Mega Portas
+
+Landing page responsiva de portas em ACM sob medida, com atendimento em João Pessoa/PB e cidades circunvizinhas.
+
+## Executar
+
+Requer Node.js 20 ou superior. Não há dependências a instalar.
+
+```sh
+npm run dev
+```
+
+Acesse http://127.0.0.1:4173. Para usar outra porta, configure a variável de ambiente `PORT`.
+
+## Verificar e gerar os arquivos de publicação
+
+```sh
+npm run check
+npm run build
+```
+
+Publique o conteúdo de `dist/` em qualquer hospedagem estática. O projeto funciona também em um subdiretório, como no GitHub Pages. A publicação automática por GitHub Actions está configurada em `.github/workflows/pages.yml`. No GitHub, selecione **Settings > Pages > Source > GitHub Actions** para habilitar o destino.
+
+## Funcionalidades
+
+- Coleção com filtros por estilo e ampliação das fotos.
+- Formulário de orçamento com cidade, medidas opcionais e acabamento.
+- Mensagem preparada para WhatsApp: **+55 (83) 98851-1026**. O visitante confirma o envio no próprio WhatsApp.
+- Menu mobile, navegação por teclado, foco visível, diálogos nativos e respeito à preferência por movimento reduzido.
+- Perguntas frequentes e canal para arquitetos e engenheiros.
+
+## Conteúdo e manutenção
+
+- `index.html`: textos, telefone visível e links diretos de atendimento.
+- `app.js`: número de WhatsApp e interações.
+- `styles.css`: identidade visual e regras responsivas.
+- `assets/`: fotografias fornecidas pelo proprietário e favicon vetorial.
+
+Os textos foram adaptados do material fornecido, sem usar os depoimentos fictícios ou promessas absolutas de desempenho. Dimensões, composição, ferragens, disponibilidade, prazo e garantia devem ser confirmados no orçamento. Não há cadastro, armazenamento de dados, ferramentas de rastreamento ou formulários com backend. As fontes DM Sans e Manrope são carregadas do Google Fonts, com alternativas locais se não houver conexão.

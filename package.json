@@ -1,0 +1,13 @@
+{
+  "name": "megaportas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page da Mega Portas — portas em ACM sob medida em João Pessoa/PB e região.",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node --check app.js && node --check scripts/serve.mjs && node --check scripts/build.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
