@@ -28,7 +28,7 @@ Publique o conteúdo de `dist/` em qualquer hospedagem estática. O projeto func
 - Mensagem preparada para WhatsApp: **+55 (83) 98851-1026**. O visitante confirma o envio no próprio WhatsApp.
 - Menu mobile, navegação por teclado, foco visível, diálogos nativos e respeito à preferência por movimento reduzido.
 - Perguntas frequentes e canal para arquitetos e engenheiros.
-- Vídeo de apresentação ao final da página, com controles nativos, reprodução inline no celular e capa. O MP4 só é carregado ao iniciar a reprodução e tem metadados no início para facilitar o streaming.
+- Vídeo de apresentação antes da coleção de estilos, com controles nativos, reprodução inline no celular e capa. O MP4 só é carregado ao iniciar a reprodução e tem metadados no início para facilitar o streaming.
 
 ## Conteúdo e manutenção
 
