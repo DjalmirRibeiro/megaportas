@@ -7,7 +7,13 @@ ROOT = Path(__file__).resolve().parent.parent
 SCALE = 16
 SIZE = 64 * SCALE
 BACKGROUND = '#171b19'
-BRONZE = '#c8a178'
+OUTLINES = [
+    [(112, 4), (242, 51), (242, 312), (219, 312), (219, 62), (112, 24)],
+    [(112, 33), (211, 69), (211, 312), (189, 312), (189, 111), (180, 111), (112, 213)],
+    [(14, 110), (54, 110), (112, 216), (181, 110), (171, 185), (114, 268), (103, 268), (57, 187), (57, 312), (14, 312)],
+    [(114, 260), (171, 181), (171, 285), (114, 300)],
+    [(114, 310), (171, 296), (171, 312), (114, 319)],
+]
 
 
 def create_icon(rounded=False):
@@ -17,14 +23,21 @@ def create_icon(rounded=False):
         draw.rounded_rectangle((0, 0, SIZE - 1, SIZE - 1), radius=12 * SCALE, fill=BACKGROUND)
     else:
         draw.rectangle((0, 0, SIZE - 1, SIZE - 1), fill=BACKGROUND)
-    # A mesma geometria do favicon.svg, dentro da área segura de recorte mobile.
-    outlines = [
-        [(15.25, 50.75), (15.25, 13.25), (48.75, 13.25), (48.75, 50.75), (45.25, 50.75), (45.25, 16.75), (18.75, 16.75), (18.75, 50.75)],
-        [(24.25, 50.75), (24.25, 23.74), (39.75, 18.57), (39.75, 50.75), (36.25, 50.75), (36.25, 23.43), (27.75, 26.26), (27.75, 50.75)],
-    ]
-    for points in outlines:
-        draw.polygon([(round(x * SCALE), round(y * SCALE)) for x, y in points], fill=BRONZE)
-    draw.rectangle((31.75 * SCALE, 32.75 * SCALE, 34.25 * SCALE, 40.25 * SCALE), fill=BRONZE)
+    # Geometria vetorial do monograma fornecido, na área segura dos atalhos mobile.
+    mask = Image.new('L', (SIZE, SIZE), 0)
+    mask_draw = ImageDraw.Draw(mask)
+    for points in OUTLINES:
+        mask_draw.polygon([(round((15.5 + x * .13) * SCALE), round((10.8 + y * .13) * SCALE)) for x, y in points], fill=255)
+    gold = Image.new('RGBA', (SIZE, SIZE))
+    gold_draw = ImageDraw.Draw(gold)
+    stops = [(0, (255, 240, 180)), (.45, (217, 175, 92)), (1, (157, 107, 41))]
+    for row in range(SIZE):
+        position = min(1, max(0, (row / SCALE - 11) / 41))
+        left, right = (stops[0], stops[1]) if position <= .45 else (stops[1], stops[2])
+        fraction = (position - left[0]) / (right[0] - left[0])
+        color = tuple(round(a + (b - a) * fraction) for a, b in zip(left[1], right[1]))
+        gold_draw.line((0, row, SIZE, row), fill=(*color, 255))
+    canvas.paste(gold, (0, 0), mask)
     return canvas
 
 

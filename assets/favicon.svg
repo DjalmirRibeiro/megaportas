@@ -1,7 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="12" fill="#171b19"/>
-  <g fill="none" stroke="#c8a178" stroke-width="3.5" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M17 49V15h30v34M26 49V25l12-4v28"/>
-    <path d="M33 34v5" stroke-width="2.5"/>
+  <defs><linearGradient id="gold" x1="0" y1="0" x2="0.3" y2="1"><stop stop-color="#fff0b4"/><stop offset=".45" stop-color="#d9af5c"/><stop offset="1" stop-color="#9d6b29"/></linearGradient></defs>
+  <g fill="url(#gold)" transform="translate(15.5 10.8) scale(.13)">
+    <path d="M112 4 242 51V312H219V62L112 24Z"/>
+    <path d="M112 33 211 69V312H189V111H180L112 213Z"/>
+    <path d="M14 110H54L112 216 181 110V185L114 268H103L57 187V312H14Z"/>
+    <path d="M114 260 171 181V285L114 300Z"/>
+    <path d="M114 310 171 296V312L114 319Z"/>
   </g>
 </svg>
