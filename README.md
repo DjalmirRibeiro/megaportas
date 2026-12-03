@@ -36,6 +36,7 @@ Publique o conteúdo de `dist/` em qualquer hospedagem estática. O projeto func
 - `app.js`: número de WhatsApp e interações.
 - `styles.css`: identidade visual e regras responsivas.
 - `assets/`: fotografias fornecidas pelo proprietário e favicon vetorial.
+- `assets/logo-mega-portas.png`: logo com símbolo e texto restaurada a partir da referência fornecida, em PNG preto com fundo transparente. O cabeçalho e o rodapé usam o mesmo arquivo com filtro CSS para exibição em branco sobre o fundo escuro.
 - `site.webmanifest`, `favicon.ico` e ícones em `assets/`: identidade para abas, favoritos e atalhos na tela inicial. Os caminhos relativos permitem uso no GitHub Pages. Para regenerar os arquivos PNG/ICO, execute `python scripts/generate-icons.py` com Pillow instalado; essa etapa é opcional, pois os arquivos gerados estão versionados.
 
 Os textos foram adaptados do material fornecido, sem usar os depoimentos fictícios ou promessas absolutas de desempenho. Dimensões, composição, ferragens, disponibilidade, prazo e garantia devem ser confirmados no orçamento. Não há cadastro, armazenamento de dados, ferramentas de rastreamento ou formulários com backend. As fontes DM Sans e Manrope são carregadas do Google Fonts, com alternativas locais se não houver conexão.
